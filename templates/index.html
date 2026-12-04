@@ -10,6 +10,11 @@
   <meta property="og:title" content="{{ config.hero_titulo|default:'Amor Animal' }} - Cuiabá" />
   <meta property="og:description" content="{{ config.hero_subtitulo|default:'Resgatando e transformando a vida de animais em Cuiabá.' }}" />
   <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://{{ request.get_host }}{{ request.path }}" />
+  <meta property="og:image" content="https://{{ request.get_host }}{% static 'img/og-image.jpg' %}" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}" />
   <link rel="icon" href="{% static 'img/icon.ico' %}" type="image/x-icon" />
