@@ -1,0 +1,835 @@
+{% load static %}
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ config.hero_titulo|default:"Amor Animal" }} - Cuiabá</title>
+  <meta name="description" content="{{ config.hero_subtitulo|default:'Associação Amor Animal - Resgatando, reabilitando e encaminhando cães para adoção responsável em Cuiabá - MT.' }}" />
+  <meta property="og:title" content="{{ config.hero_titulo|default:'Amor Animal' }} - Cuiabá" />
+  <meta property="og:description" content="{{ config.hero_subtitulo|default:'Resgatando e transformando a vida de animais em Cuiabá.' }}" />
+  <meta property="og:type" content="website" />
+
+  <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}" />
+  <link rel="icon" href="{% static 'img/icon.ico' %}" type="image/x-icon" />
+  <link rel="shortcut icon" href="{% static 'img/icon.ico' %}" type="image/x-icon" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <style>
+    :root {
+      /* Laranja (Predominante) */
+      --bs-primary: #ea7c23;
+      --bs-primary-rgb: 234, 124, 35;
+
+      /* Branco (Bege) */
+      --bs-light: #fdf2d6;
+      --bs-light-rgb: 253, 242, 214;
+
+      /* Preto */
+      --bs-dark: #181310;
+      --bs-dark-rgb: 24, 19, 16;
+
+      /* Cor base do texto e tons secundários */
+      --bs-body-color: #181310;
+      --bs-body-color-rgb: 24, 19, 16;
+      --bs-secondary-color: rgba(24, 19, 16, 0.75);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    .btn-primary {
+      --bs-btn-bg: #ea7c23;
+      --bs-btn-border-color: #ea7c23;
+      --bs-btn-hover-bg: #d36f1f;
+      --bs-btn-hover-border-color: #c6681d;
+      --bs-btn-active-bg: #c6681d;
+      --bs-btn-active-border-color: #b9621b;
+    }
+
+    .btn-outline-primary {
+      --bs-btn-color: #ea7c23;
+      --bs-btn-border-color: #ea7c23;
+      --bs-btn-hover-color: #fff;
+      --bs-btn-hover-bg: #ea7c23;
+      --bs-btn-hover-border-color: #ea7c23;
+      --bs-btn-active-bg: #ea7c23;
+      --bs-btn-active-border-color: #ea7c23;
+    }
+
+    .btn-light {
+      --bs-btn-color: #181310;
+      --bs-btn-bg: #fdf2d6;
+      --bs-btn-border-color: #fdf2d6;
+      --bs-btn-hover-color: #181310;
+      --bs-btn-hover-bg: #e6dac1;
+      --bs-btn-hover-border-color: #e6dac1;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, #ea7c23 0%, #d46512 100%);
+    }
+
+    .hover-lift {
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .hover-lift:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(24, 19, 16, 0.12) !important;
+    }
+
+    .feature-icon-circle {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: rgba(234, 124, 35, 0.12);
+      color: #ea7c23;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .animal-photo-pair {
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background-color: #ea7c23 !important;
+      border-color: #ea7c23 !important;
+      color: #fff !important;
+    }
+
+    .whatsapp-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background-color: #25d366;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.7rem;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.45);
+      z-index: 1040;
+      text-decoration: none;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .whatsapp-float:hover {
+      background-color: #1ebe5d;
+      color: #fff;
+      transform: scale(1.08);
+    }
+
+    .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal-on-scroll.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Mensagens Flash (Alerta de Adoção ou Voluntariado) -->
+  {% if messages %}
+    <div class="position-fixed top-0 start-50 translate-middle-x p-3" style="z-index: 1060; width: 92%; max-width: 600px;">
+      {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'info' }} alert-dismissible fade show shadow-lg auto-dismiss-alert" role="alert">
+          <i class="bi bi-info-circle me-2"></i>{{ message }}
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fechar"></button>
+        </div>
+      {% endfor %}
+    </div>
+  {% endif %}
+
+  <!-- Menu de Navegação -->
+  <nav class="navbar navbar-expand-lg navbar-light bg-light sticky-top shadow-sm">
+    <div class="container">
+      <a class="navbar-brand text-primary fw-bold d-flex align-items-center" href="#">
+        <img src="{% static 'img/aaa.jpg' %}" alt="Logo Amor Animal" height="40" class="me-2 rounded object-fit-contain" />
+        {{ config.hero_titulo|default:"Amor Animal" }}
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Abrir menu de navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto fw-medium">
+          <li class="nav-item">
+            <a class="nav-link" href="#sobre">Sobre</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#o-que-fazemos">O que fazemos</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#antes-depois">Antes e Depois</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#patrocinios">Patrocínios</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#como-ajudar">Como Ajudar?</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Introdução (Hero) -->
+  <header class="hero-section text-white text-center py-5">
+    <div class="container py-3">
+      <h1 class="display-4 fw-bold">{{ config.hero_titulo|default:"Amor Animal" }}</h1>
+      <p class="lead mx-auto" style="max-width: 680px;">
+        {{ config.hero_subtitulo|default:"Resgatando e transformando a vida de animais em Cuiabá." }}
+      </p>
+      <div class="d-flex justify-content-center gap-2 flex-wrap mt-4">
+        <a href="#como-ajudar" class="btn btn-light btn-lg fw-semibold px-4 shadow-sm">
+          <i class="bi bi-heart-fill text-danger me-1"></i> Quero Ajudar
+        </a>
+        <a href="#antes-depois" class="btn btn-outline-light btn-lg fw-semibold px-4">
+          Conhecer os Cães
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Seção: Sobre -->
+  <section id="sobre" class="py-5">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-md-6 reveal-on-scroll">
+          <h2 class="fw-bold mb-4 text-primary">{{ config.sobre_titulo|default:"Sobre a ONG" }}</h2>
+          <p class="lh-lg">
+            {{ config.sobre_texto_1|default:"Há aproximadamente 5 anos, alguns protetores independentes se reuniram com o propósito de formar uma organização não governamental (ONG) que tornasse possível assistir, com um pouco mais de dignidade, cães em estado de abandono e vulnerabilidade." }}
+          </p>
+          <p class="lh-lg mb-0">
+            {{ config.sobre_texto_2|default:"A Associação Amor Animal atua como entidade que oferta serviços de forma continuada, permanente e planejada, direcionados à prevenção e mitigação da vulnerabilidade de animais abandonados, captando doações de pessoas físicas e/ou jurídicas, dos setores privados e/ou públicos e atua também de forma proativa com informações e conhecimento sobre as causas e impactos negativos do abandono de animais na sociedade." }}
+          </p>
+        </div>
+        <div class="col-md-6 text-center reveal-on-scroll">
+          <div class="rounded-4 overflow-hidden shadow" style="height: 320px;">
+            <img src="{% static 'img/teste.jpeg' %}" alt="Equipe e animais da ONG Amor Animal" class="w-100 h-100 object-fit-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção: O que fazemos -->
+  <section id="o-que-fazemos" class="py-5 bg-light">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-5 text-primary reveal-on-scroll">O Que Fazemos</h2>
+      <div class="row g-4 text-center">
+        <div class="col-md-4 reveal-on-scroll">
+          <div class="card h-100 shadow-sm border-0 rounded-4 hover-lift">
+            <div class="card-body p-4">
+              <div class="feature-icon-circle"><i class="bi bi-shield-plus"></i></div>
+              <h4 class="card-title text-primary fw-bold">Resgate</h4>
+              <p class="card-text text-muted mb-0">
+                Resgatamos animais em situação de rua, abandono ou maus-tratos
+                na região de Cuiabá, tirando-os de situações de risco.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal-on-scroll">
+          <div class="card h-100 shadow-sm border-0 rounded-4 hover-lift">
+            <div class="card-body p-4">
+              <div class="feature-icon-circle"><i class="bi bi-heart-pulse-fill"></i></div>
+              <h4 class="card-title text-primary fw-bold">Reabilitação</h4>
+              <p class="card-text text-muted mb-0">
+                Oferecemos cuidados veterinários, vacinação, castração e muito
+                amor para que eles se recuperem física e emocionalmente.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal-on-scroll">
+          <div class="card h-100 shadow-sm border-0 rounded-4 hover-lift">
+            <div class="card-body p-4">
+              <div class="feature-icon-circle"><i class="bi bi-house-heart-fill"></i></div>
+              <h4 class="card-title text-primary fw-bold">Adoção</h4>
+              <p class="card-text text-muted mb-0">
+                Buscamos lares responsáveis e amorosos para que nossos animais
+                resgatados tenham o final feliz que merecem.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção: Antes e Depois -->
+  <section id="antes-depois" class="py-5">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-3 text-primary reveal-on-scroll">Antes e Depois</h2>
+      <p class="text-center text-muted mb-4 reveal-on-scroll">
+        Veja a transformação incrível dos cães que passaram pelos nossos cuidados. Clique nas fotos para ler a história completa.
+      </p>
+
+      {% if animais %}
+        <!-- Filtros por Status -->
+        <div class="d-flex justify-content-center gap-2 flex-wrap mb-4 reveal-on-scroll" role="group" aria-label="Filtrar animais por status">
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 filter-btn active" data-filter="todos">Todos</button>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 filter-btn" data-filter="Disponível">Disponíveis</button>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 filter-btn" data-filter="Em Tratamento">Em Tratamento</button>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3 filter-btn" data-filter="Adotado">Adotados</button>
+        </div>
+      {% endif %}
+
+      <div class="row g-4" id="listaAnimais">
+        {% for animal in animais %}
+          <div class="col-md-6 col-lg-4 animal-card-col reveal-on-scroll" data-status="{{ animal.status_adocao|default:'Disponível' }}">
+            <div class="card shadow-sm border-0 rounded-4 overflow-hidden h-100 d-flex flex-column justify-content-between hover-lift">
+              <div>
+                <div class="d-flex position-relative animal-photo-pair"
+                     data-bs-toggle="modal" data-bs-target="#modalHistoria"
+                     data-animal-id="{{ animal.id }}"
+                     data-animal-nome="{{ animal.nome }}"
+                     data-animal-status="{{ animal.status_adocao|default:'Disponível' }}"
+                     data-animal-historia="{{ animal.historia|default:'Resgatado pela equipe da Associação Amor Animal em Cuiabá.' }}"
+                     data-animal-antes="{{ animal.foto_antes_url }}"
+                     data-animal-depois="{{ animal.foto_depois_url }}"
+                     title="Clique para ampliar fotos e ler a história completa">
+                  <div class="bg-secondary text-white w-50 d-flex align-items-center justify-content-center overflow-hidden position-relative"
+                    style="height: 210px; border-right: 2px solid white">
+                    {% if animal.foto_antes_url %}
+                      <img src="{{ animal.foto_antes_url }}" alt="{{ animal.nome }} antes do resgate" class="w-100 h-100 object-fit-cover" loading="lazy" />
+                    {% else %}
+                      <span class="small">Antes</span>
+                    {% endif %}
+                    <span class="position-absolute bottom-0 start-0 m-2 badge bg-dark bg-opacity-75">Antes</span>
+                  </div>
+                  <div class="bg-success text-white w-50 d-flex align-items-center justify-content-center overflow-hidden position-relative"
+                    style="height: 210px">
+                    {% if animal.foto_depois_url %}
+                      <img src="{{ animal.foto_depois_url }}" alt="{{ animal.nome }} depois da recuperação" class="w-100 h-100 object-fit-cover" loading="lazy" />
+                    {% else %}
+                      <span class="small">Depois</span>
+                    {% endif %}
+                    <span class="position-absolute bottom-0 end-0 m-2 badge bg-success bg-opacity-75">Depois</span>
+                  </div>
+                </div>
+                <div class="card-body text-center">
+                  <div class="d-flex justify-content-center align-items-center gap-2 mb-2 flex-wrap">
+                    <h5 class="card-title mb-0 fw-bold">{{ animal.nome }}</h5>
+                    {% if animal.status_adocao == 'Adotado' %}
+                      <span class="badge bg-success" style="font-size: 0.75rem;">Adotado</span>
+                    {% elif animal.status_adocao == 'Em Tratamento' %}
+                      <span class="badge bg-warning text-dark" style="font-size: 0.75rem;">Em Tratamento</span>
+                    {% else %}
+                      <span class="badge bg-primary" style="font-size: 0.75rem;">Disponível</span>
+                    {% endif %}
+                  </div>
+                  {% if animal.historia %}
+                    <p class="text-muted small mb-1">{{ animal.historia|truncatewords:18 }}</p>
+                    <button type="button" class="btn btn-link btn-sm text-primary text-decoration-none p-0 fw-semibold"
+                            data-bs-toggle="modal" data-bs-target="#modalHistoria"
+                            data-animal-id="{{ animal.id }}"
+                            data-animal-nome="{{ animal.nome }}"
+                            data-animal-status="{{ animal.status_adocao|default:'Disponível' }}"
+                            data-animal-historia="{{ animal.historia }}"
+                            data-animal-antes="{{ animal.foto_antes_url }}"
+                            data-animal-depois="{{ animal.foto_depois_url }}">
+                      Ler história completa <i class="bi bi-arrows-angle-expand ms-1"></i>
+                    </button>
+                  {% endif %}
+                </div>
+              </div>
+
+              <!-- Botão Quero Adotar (Abre modal) -->
+              <div class="card-footer bg-white border-0 text-center pb-3 pt-0 px-3">
+                {% if animal.status_adocao == 'Adotado' %}
+                  <button class="btn btn-sm btn-outline-secondary w-100 disabled" disabled>
+                    <i class="bi bi-house-heart me-1"></i> Já Ganhou um Lar
+                  </button>
+                {% else %}
+                  <button type="button" class="btn btn-sm btn-outline-primary w-100 fw-semibold" 
+                          data-bs-toggle="modal" data-bs-target="#modalAdocao" 
+                          data-animal-id="{{ animal.id }}" data-animal-nome="{{ animal.nome }}">
+                    <i class="bi bi-heart-fill me-1 text-danger"></i> Quero Adotar {{ animal.nome }}
+                  </button>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12 text-center text-muted py-4">
+            <p>Nenhum cãozinho cadastrado no momento.</p>
+          </div>
+        {% endfor %}
+      </div>
+
+      <div id="filtroVazioMsg" class="text-center text-muted py-4 d-none">
+        <i class="bi bi-search fs-3 d-block mb-2"></i>
+        <p class="mb-0">Nenhum cãozinho encontrado nesta categoria no momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção: Patrocínios -->
+  <section id="patrocinios" class="py-5 bg-light">
+    <div class="container text-center">
+      <h2 class="fw-bold mb-5 text-primary reveal-on-scroll">Nossos Patrocinadores</h2>
+      <div class="row justify-content-center g-4">
+        {% for pat in patrocinadores %}
+          <div class="col-12 col-md-6 col-lg-3 reveal-on-scroll">
+            <div class="bg-white p-3 rounded-4 shadow-sm border d-flex align-items-center h-100 position-relative patrocinador-card hover-lift">
+              <div class="flex-shrink-0" style="width: 70px; height: 70px;">
+                {% if pat.logotipo_url %}
+                  <img src="{{ pat.logotipo_url }}" alt="Logo {{ pat.nome }}" class="w-100 h-100 object-fit-contain" loading="lazy" />
+                {% else %}
+                  <div class="w-100 h-100 bg-light rounded d-flex align-items-center justify-content-center text-muted fw-bold">
+                    {{ pat.nome|slice:":2"|upper }}
+                  </div>
+                {% endif %}
+              </div>
+              <div class="ms-3 text-start">
+                <h6 class="mb-1 fw-bold text-dark">{{ pat.nome }}</h6>
+                {% if pat.link_externo %}
+                  <a href="{{ pat.link_externo }}" target="_blank" rel="noopener noreferrer"
+                    class="text-decoration-none small text-primary fw-semibold">Visitar Perfil <i class="bi bi-box-arrow-up-right ms-1"></i></a>
+                {% endif %}
+              </div>
+            </div>
+          </div>
+        {% empty %}
+          <div class="col-12 text-center text-muted">
+            <p>Nenhum patrocinador parceiro cadastrado.</p>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+  </section>
+
+  <!-- Seção: Como Ajudar? -->
+  <section id="como-ajudar" class="py-5 bg-primary text-white text-center">
+    <div class="container">
+      <h2 class="fw-bold mb-3 reveal-on-scroll">Como Ajudar?</h2>
+      <p class="lead mb-5 reveal-on-scroll">
+        O seu apoio é fundamental para continuarmos salvando vidas.
+      </p>
+      <div class="row g-4 justify-content-center">
+        <div class="col-md-4 reveal-on-scroll">
+          <div class="card text-dark h-100 shadow border-0 rounded-4 hover-lift">
+            <div class="card-body py-4 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="card-title text-primary fw-bold"><i class="bi bi-cash-coin me-1"></i> Doações</h4>
+                <p class="card-text">
+                  Faça uma contribuição financeira via PIX ou transferência e ajude na compra de ração e medicamentos.
+                </p>
+              </div>
+              <div>
+                <p class="fw-bold mb-0 mt-3 small text-uppercase text-muted">Chave PIX:</p>
+                <div class="mt-1 d-flex flex-column align-items-center">
+                  <span id="chavePixTexto" class="fs-5 fw-bold text-primary user-select-all">{{ config.chave_pix|default:"49.671.733/0001-47" }}</span>
+                  <button type="button" id="btnCopiarPix" class="btn btn-sm btn-outline-primary mt-2 d-inline-flex align-items-center gap-1 shadow-sm" onclick="copiarPix()">
+                    <i class="bi bi-clipboard" id="iconeCopiarPix"></i>
+                    <span id="textoCopiarPix">Copiar Chave PIX</span>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal-on-scroll">
+          <div class="card text-dark h-100 shadow border-0 rounded-4 hover-lift">
+            <div class="card-body py-4 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="card-title text-primary fw-bold"><i class="bi bi-people-fill me-1"></i> Seja Voluntário</h4>
+                <p class="card-text">
+                  Precisamos de mãos dispostas a ajudar em nossos eventos, feiras de adoção e no dia a dia.
+                </p>
+              </div>
+              <div class="d-flex flex-column gap-2 mt-3">
+                <button type="button" class="btn btn-outline-primary fw-semibold" data-bs-toggle="modal" data-bs-target="#modalVoluntario">
+                  <i class="bi bi-person-heart me-1"></i> Quero Ser Voluntário
+                </button>
+                <a href="{{ config.instagram_link|default:'https://www.instagram.com/amoranimal.cuiaba' }}" class="text-muted small text-decoration-none"
+                  target="_blank" rel="noopener noreferrer"><i class="bi bi-instagram me-1"></i> Ou fale pelo Instagram</a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-4 reveal-on-scroll">
+          <div class="card text-dark h-100 shadow border-0 rounded-4 hover-lift">
+            <div class="card-body py-4 d-flex flex-column justify-content-between">
+              <div>
+                <h4 class="card-title text-primary fw-bold"><i class="bi bi-chat-dots-fill me-1"></i> Contato</h4>
+                <p class="card-text">
+                  Acompanhe nossas redes sociais, mande uma mensagem e ajude a divulgar nosso trabalho.
+                </p>
+              </div>
+              <div class="mt-3">
+                <p class="mb-2">
+                  <strong><i class="bi bi-instagram text-primary me-1"></i>Instagram:</strong>
+                  <a href="{{ config.instagram_link|default:'https://www.instagram.com/amoranimal.cuiaba' }}" target="_blank" rel="noopener noreferrer" class="text-primary fw-semibold text-decoration-none">{{ config.instagram_usuario|default:'@amoranimal.cuiaba' }}</a>
+                </p>
+                <p class="mb-0">
+                  <strong><i class="bi bi-whatsapp text-success me-1"></i>WhatsApp:</strong>
+                  <a href="{{ config.whatsapp_link|default:'https://wa.me/5565981193351' }}"
+                    target="_blank" rel="noopener noreferrer" class="text-primary fw-semibold text-decoration-none">{{ config.whatsapp_numero|default:'(65) 9 8119-3351' }}</a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de História Completa do Animal -->
+  <div class="modal fade" id="modalHistoria" tabindex="-1" aria-labelledby="modalHistoriaLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg modal-dialog-centered">
+      <div class="modal-content border-0 shadow rounded-4 overflow-hidden">
+        <div class="modal-header bg-dark text-white">
+          <div class="d-flex align-items-center gap-2">
+            <h5 class="modal-title fw-bold mb-0" id="modalHistoriaLabel">História</h5>
+            <span id="modalHistoriaStatus" class="badge bg-primary"></span>
+          </div>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+              <div class="position-relative rounded-3 overflow-hidden bg-secondary" style="height: 260px;">
+                <img id="modalHistoriaAntesImg" src="" alt="Foto antes do resgate" class="w-100 h-100 object-fit-cover d-none" />
+                <div id="modalHistoriaAntesPlaceholder" class="w-100 h-100 d-flex align-items-center justify-content-center text-white">Sem foto de antes</div>
+                <span class="position-absolute bottom-0 start-0 m-2 badge bg-dark bg-opacity-75">Antes</span>
+              </div>
+            </div>
+            <div class="col-12 col-md-6">
+              <div class="position-relative rounded-3 overflow-hidden bg-success bg-opacity-25" style="height: 260px;">
+                <img id="modalHistoriaDepoisImg" src="" alt="Foto depois do cuidado" class="w-100 h-100 object-fit-cover d-none" />
+                <div id="modalHistoriaDepoisPlaceholder" class="w-100 h-100 d-flex align-items-center justify-content-center text-dark">Sem foto de depois</div>
+                <span class="position-absolute bottom-0 end-0 m-2 badge bg-success bg-opacity-75">Depois</span>
+              </div>
+            </div>
+          </div>
+          <h6 class="fw-bold text-primary mb-2">História do Resgate</h6>
+          <p id="modalHistoriaTexto" class="text-muted lh-lg mb-0"></p>
+        </div>
+        <div class="modal-footer bg-light">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+          <button type="button" id="modalHistoriaAdotarBtn" class="btn btn-primary fw-bold">
+            <i class="bi bi-heart-fill me-1"></i> Quero Adotar
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Solicitação de Adoção -->
+  <div class="modal fade" id="modalAdocao" tabindex="-1" aria-labelledby="modalAdocaoLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="solicitar_adocao" value="1">
+          <input type="hidden" name="animal_id" id="modalAnimalId">
+          <input type="hidden" name="animal_nome" id="modalAnimalNome">
+
+          <!-- Campo Honeypot Anti-Bot (invisível para humanos, bots preenchem) -->
+          <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title fw-bold" id="modalAdocaoLabel">
+              <i class="bi bi-heart-fill me-2"></i>Interesse em Adoção: <span id="modalAnimalNomeSpan"></span>
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body p-4">
+            <p class="text-muted small mb-3">
+              Preencha seus dados abaixo. A equipe da ONG Amor Animal entrará em contato com você pelo WhatsApp para dar andamento ao processo de adoção responsável.
+            </p>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Seu Nome Completo *</label>
+              <input type="text" name="nome_interessado" class="form-control" placeholder="Digite seu nome" required maxlength="120">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Seu WhatsApp (com DDD) *</label>
+              <input type="tel" name="telefone" class="form-control phone-mask" placeholder="Ex: (65) 99999-9999" required maxlength="30">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Mensagem ou Observações (opcional)</label>
+              <textarea name="mensagem" class="form-control" rows="3" placeholder="Você tem casa ou apartamento? Já tem outros animais?" maxlength="500"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary fw-bold">
+              <i class="bi bi-send-fill me-1"></i> Enviar Solicitação
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Inscrição de Voluntário -->
+  <div class="modal fade" id="modalVoluntario" tabindex="-1" aria-labelledby="modalVoluntarioLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 shadow">
+        <form method="POST">
+          {% csrf_token %}
+          <input type="hidden" name="solicitar_voluntario" value="1">
+
+          <!-- Campo Honeypot Anti-Bot -->
+          <div style="position: absolute; left: -9999px; top: -9999px; opacity: 0; pointer-events: none;" aria-hidden="true">
+            <input type="text" name="website_url" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="modal-header bg-primary text-white">
+            <h5 class="modal-title fw-bold" id="modalVoluntarioLabel">
+              <i class="bi bi-people-fill me-2"></i>Quero Ser Voluntário(a)
+            </h5>
+            <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Fechar"></button>
+          </div>
+          <div class="modal-body p-4">
+            <p class="text-muted small mb-3">
+              Junte-se à nossa causa! Preencha seus dados para conversarmos sobre como você pode ajudar os animais resgatados.
+            </p>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Seu Nome Completo *</label>
+              <input type="text" name="nome_voluntario" class="form-control" placeholder="Digite seu nome completo" required maxlength="120">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Seu WhatsApp (com DDD) *</label>
+              <input type="tel" name="telefone" class="form-control phone-mask" placeholder="Ex: (65) 99999-9999" required maxlength="30">
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Como você prefere ajudar?</label>
+              <select name="area_interesse" class="form-select">
+                <option value="Eventos e Feiras de Adoção">Eventos e Feiras de Adoção</option>
+                <option value="Resgate e Transporte">Resgate e Transporte</option>
+                <option value="Lar Temporário">Lar Temporário</option>
+                <option value="Divulgação e Redes Sociais">Divulgação e Redes Sociais</option>
+                <option value="Apoio Geral e Doações">Apoio Geral e Doações</option>
+              </select>
+            </div>
+            <div class="mb-3">
+              <label class="form-label fw-bold">Sua Disponibilidade / Mensagem (opcional)</label>
+              <textarea name="mensagem" class="form-control" rows="3" placeholder="Ex: Finais de semana, período da tarde..." maxlength="500"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer bg-light">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+            <button type="submit" class="btn btn-primary fw-bold">
+              <i class="bi bi-send-fill me-1"></i> Enviar Inscrição
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Botão Flutuante do WhatsApp -->
+  <a href="{{ config.whatsapp_link|default:'https://wa.me/5565981193351' }}"
+     target="_blank" rel="noopener noreferrer"
+     class="whatsapp-float"
+     title="Falar com a ONG no WhatsApp"
+     aria-label="Falar com a ONG Amor Animal no WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+  </a>
+
+  <!-- Rodapé -->
+  <footer class="bg-dark text-white text-center py-4">
+    <div class="container">
+      <p class="mb-1">
+        &copy; 2026 ONG Amor Animal - Cuiabá. Todos os direitos reservados.
+      </p>
+      <p class="mb-0">
+        <a href="{% url 'core:painel_login' %}" class="text-white-50 text-decoration-none small">
+          <i class="bi bi-lock"></i> Acesso Administrativo
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/jquery-4.0.0.min.js' %}"></script>
+
+  <script>
+    $(document).ready(function () {
+      // 1. Fecha o menu mobile automaticamente ao clicar em qualquer link
+      $('.navbar-nav .nav-link').on('click', function () {
+        var $navbarCollapse = $('#navbarNav');
+        if ($navbarCollapse.hasClass('show')) {
+          bootstrap.Collapse.getOrCreateInstance($navbarCollapse[0]).hide();
+        }
+      });
+
+      // 2. Animação suave de entrada usando IntersectionObserver (sem bugs em fotos)
+      var revealElements = document.querySelectorAll('.reveal-on-scroll');
+      if ('IntersectionObserver' in window) {
+        var observer = new IntersectionObserver(function (entries, obs) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('revealed');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.1 });
+        revealElements.forEach(function (el) { observer.observe(el); });
+      } else {
+        revealElements.forEach(function (el) { el.classList.add('revealed'); });
+      }
+
+      // 3. Filtro de animais por status ("Todos", "Disponível", "Em Tratamento", "Adotado")
+      $('.filter-btn').on('click', function () {
+        var filter = $(this).data('filter');
+        $('.filter-btn').removeClass('active');
+        $(this).addClass('active');
+
+        var visiveis = 0;
+        $('.animal-card-col').each(function () {
+          var status = $(this).data('status');
+          if (filter === 'todos' || status === filter) {
+            $(this).removeClass('d-none');
+            visiveis++;
+          } else {
+            $(this).addClass('d-none');
+          }
+        });
+
+        $('#filtroVazioMsg').toggleClass('d-none', visiveis > 0);
+      });
+
+      // 4. Preencher Modal de História Completa do Animal
+      var modalHistoria = document.getElementById('modalHistoria');
+      var historiaAnimalAtual = { id: '', nome: '', status: '' };
+      if (modalHistoria) {
+        modalHistoria.addEventListener('show.bs.modal', function (event) {
+          var trigger = event.relatedTarget;
+          var id = trigger.getAttribute('data-animal-id') || '';
+          var nome = trigger.getAttribute('data-animal-nome') || '';
+          var status = trigger.getAttribute('data-animal-status') || 'Disponível';
+          var historia = trigger.getAttribute('data-animal-historia') || '';
+          var antes = trigger.getAttribute('data-animal-antes') || '';
+          var depois = trigger.getAttribute('data-animal-depois') || '';
+
+          historiaAnimalAtual = { id: id, nome: nome, status: status };
+
+          document.getElementById('modalHistoriaLabel').textContent = nome;
+          document.getElementById('modalHistoriaTexto').textContent = historia;
+
+          var badge = document.getElementById('modalHistoriaStatus');
+          badge.textContent = status;
+          badge.className = 'badge ' + (status === 'Adotado' ? 'bg-success' : (status === 'Em Tratamento' ? 'bg-warning text-dark' : 'bg-primary'));
+
+          var imgAntes = document.getElementById('modalHistoriaAntesImg');
+          var phAntes = document.getElementById('modalHistoriaAntesPlaceholder');
+          if (antes) {
+            imgAntes.src = antes;
+            imgAntes.classList.remove('d-none');
+            phAntes.classList.add('d-none');
+          } else {
+            imgAntes.classList.add('d-none');
+            phAntes.classList.remove('d-none');
+          }
+
+          var imgDepois = document.getElementById('modalHistoriaDepoisImg');
+          var phDepois = document.getElementById('modalHistoriaDepoisPlaceholder');
+          if (depois) {
+            imgDepois.src = depois;
+            imgDepois.classList.remove('d-none');
+            phDepois.classList.add('d-none');
+          } else {
+            imgDepois.classList.add('d-none');
+            phDepois.classList.remove('d-none');
+          }
+
+          var btnAdotar = document.getElementById('modalHistoriaAdotarBtn');
+          if (status === 'Adotado') {
+            btnAdotar.classList.add('d-none');
+          } else {
+            btnAdotar.classList.remove('d-none');
+            btnAdotar.innerHTML = '<i class="bi bi-heart-fill me-1"></i> Quero Adotar ' + $('<div>').text(nome).html();
+          }
+        });
+
+        $('#modalHistoriaAdotarBtn').on('click', function () {
+          bootstrap.Modal.getInstance(modalHistoria).hide();
+          document.getElementById('modalAnimalId').value = historiaAnimalAtual.id;
+          document.getElementById('modalAnimalNome').value = historiaAnimalAtual.nome;
+          document.getElementById('modalAnimalNomeSpan').textContent = historiaAnimalAtual.nome;
+          bootstrap.Modal.getOrCreateInstance(document.getElementById('modalAdocao')).show();
+        });
+      }
+
+      // 5. Configurar os dados no Modal de Adoção ao clicar no botão direto
+      var modalAdocao = document.getElementById('modalAdocao');
+      if (modalAdocao) {
+        modalAdocao.addEventListener('show.bs.modal', function (event) {
+          var button = event.relatedTarget;
+          if (!button) return;
+          var animalId = button.getAttribute('data-animal-id');
+          var animalNome = button.getAttribute('data-animal-nome');
+
+          document.getElementById('modalAnimalId').value = animalId;
+          document.getElementById('modalAnimalNome').value = animalNome;
+          document.getElementById('modalAnimalNomeSpan').textContent = animalNome;
+        });
+      }
+
+      // 6. Máscara automática de telefone brasileiro (DDD + número)
+      $('.phone-mask').on('input', function () {
+        var v = this.value.replace(/\D/g, '').slice(0, 11);
+        if (v.length > 10) {
+          v = v.replace(/^(\d{2})(\d{5})(\d{4}).*/, '($1) $2-$3');
+        } else if (v.length > 6) {
+          v = v.replace(/^(\d{2})(\d{4})(\d{0,4}).*/, '($1) $2-$3');
+        } else if (v.length > 2) {
+          v = v.replace(/^(\d{2})(\d{0,5})/, '($1) $2');
+        } else if (v.length > 0) {
+          v = v.replace(/^(\d*)/, '($1');
+        }
+        this.value = v;
+      });
+
+      // 7. Auto-fechar alertas flash após 7 segundos
+      setTimeout(function () {
+        document.querySelectorAll('.auto-dismiss-alert').forEach(function (el) {
+          bootstrap.Alert.getOrCreateInstance(el).close();
+        });
+      }, 7000);
+    });
+
+    // 8. Função de copiar Chave PIX
+    function copiarPix() {
+      var chave = document.getElementById('chavePixTexto').innerText.trim();
+      navigator.clipboard.writeText(chave).then(function () {
+        var btn = document.getElementById('btnCopiarPix');
+        var icone = document.getElementById('iconeCopiarPix');
+        var texto = document.getElementById('textoCopiarPix');
+
+        icone.className = 'bi bi-check2-circle';
+        texto.innerText = 'Chave Copiada!';
+        btn.classList.remove('btn-outline-primary');
+        btn.classList.add('btn-success');
+
+        setTimeout(function () {
+          icone.className = 'bi bi-clipboard';
+          texto.innerText = 'Copiar Chave PIX';
+          btn.classList.remove('btn-success');
+          btn.classList.add('btn-outline-primary');
+        }, 3000);
+      }).catch(function () {
+        alert('Chave PIX: ' + chave);
+      });
+    }
+  </script>
+</body>
+
+</html>
